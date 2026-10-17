@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpRight, Github, Linkedin, Mail, Menu, Terminal, X } from 'lucide-react'
+import { Game } from './Game'
 
 const experience = [
   {
@@ -70,7 +71,7 @@ export function App() {
     <nav className={`nav ${menuOpen ? 'menu-open' : ''}`} aria-label="Primary navigation">
       <a className="brand" href="https://aditya.is.dev/" onClick={closeMenu}><span>AK</span><i>ADITYA KUMAR</i></a>
       <div className="nav-links">
-        {[{ label: 'work', href: '#work' }, { label: 'about', href: '#about' }, { label: 'skills', href: '#skills' }, { label: 'blog', href: '#experience' }, { label: 'contact', href: '#contact' }].map((item) => <a key={item.label} className={activeSection === item.href.slice(1) ? 'active' : ''} href={item.href} onClick={closeMenu}>{item.label}</a>)}
+        {[{ label: 'play', href: '#play' }, { label: 'work', href: '#work' }, { label: 'about', href: '#about' }, { label: 'skills', href: '#skills' }, { label: 'blog', href: '#experience' }, { label: 'contact', href: '#contact' }].map((item) => <a key={item.label} className={activeSection === item.href.slice(1) ? 'active' : ''} href={item.href} onClick={closeMenu}>{item.label}</a>)}
       </div>
       <a className="nav-status" href="mailto:hello@adityakumar.dev"><span className="status-dot" /> QUICK CONNECT</a>
       <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
@@ -91,6 +92,8 @@ export function App() {
     </header>
 
     <main>
+      <section id="play" className="section-pad game-section"><SectionHeading eyebrow="00 / A PLAYABLE BUILD" title="Take a quick detour." copy="A tiny platform run for the curious. Jump, dodge, collect a little code, and see what score you can ship." /><Game /></section>
+
       <section id="about" className="section-pad about-section"><SectionHeading eyebrow="01 / THE NARRATIVE" title="A builder's mindset." copy="The best software is felt before it is noticed: clear in its purpose, calm under pressure, and designed to make the difficult feel natural." />
         <div className="about-grid reveal"><div className="about-quote">“Good engineering is a practice of making things <span>understandable.</span>”</div><div className="about-text"><p>I enjoy the space between an idea and the thing that actually works. My work moves across interfaces, APIs, and the decisions that connect them.</p><p>I care about simple systems, useful abstractions, and leaving codebases better than I found them. Lately, I’m exploring resilient product architecture and the details that make software feel human.</p><a className="text-link" href="mailto:hello@adityakumar.dev">Say hello <ArrowUpRight size={16} /></a></div></div>
         <div className="stats reveal"><div><strong>05+</strong><span>YEARS LEARNING<br />& BUILDING</span></div><div><strong>20+</strong><span>PROJECTS<br />SHIPPED</span></div><div><strong>∞</strong><span>QUESTIONS<br />STILL OPEN</span></div></div>
