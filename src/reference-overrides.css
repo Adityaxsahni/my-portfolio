@@ -28,3 +28,7 @@
 .portrait-frame:hover{transform:translate(-4px,-4px);box-shadow:18px 18px 0 var(--ink)}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.hero h1{font-size:clamp(62px,17vw,110px)}.hero-description{font-size:20px}.skills-grid{grid-template-columns:1fr}.skill-group{min-height:180px;padding:30px 0}.skill-group:nth-child(even){border-left:0;padding-left:0;border-top:4px solid var(--ink)}}
 @keyframes terminalBlink{0%,100%{opacity:1;transform:translateX(0)}50%{opacity:.55;transform:translateX(2px)}}
+.work-more{display:flex;justify-content:center;margin-top:48px}
+.project-card:nth-child(4){transition-delay:0s}.project-card:nth-child(5){transition-delay:.08s}.project-card:nth-child(6){transition-delay:.16s}
+.project-card h3{overflow-wrap:anywhere}
+.project-card:nth-child(7){transition-delay:0s}.project-card:nth-child(8){transition-delay:.08s}.project-card:nth-child(9){transition-delay:.16s}
