@@ -1,5 +1,8 @@
 # Aditya Kumar Portfolio
 
+[![CI](https://github.com/Adityaxsahni/my-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Adityaxsahni/my-portfolio/actions/workflows/ci.yml)
+[![Deploy](https://github.com/Adityaxsahni/my-portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/Adityaxsahni/my-portfolio/actions/workflows/deploy.yml)
+
 A polished, responsive personal portfolio for Aditya Kumar, built with React, TypeScript, and Vite.
 
 ## Highlights
@@ -52,11 +55,34 @@ Preview the production build:
 npm run preview
 ```
 
-## Deploy to GitHub Pages
+Run the same checks CI runs (typecheck, build, smoke tests):
 
-The workflow in `.github/workflows/deploy.yml` builds and deploys the portfolio whenever changes are pushed to `main`. It can also be started manually from the GitHub Actions tab.
+```bash
+npm run ci
+```
 
-In the repository settings, set **Pages** > **Build and deployment** > **Source** to **GitHub Actions**. The workflow configures the Vite base path from the repository name, so this project is served correctly at `https://adityaxsahni.github.io/my-portfolio/`.
+The smoke tests use Playwright. The first time, install its browser:
+
+```bash
+npx playwright install chromium
+```
+
+## CI/CD
+
+| Workflow | When it runs | What it does |
+|---|---|---|
+| `.github/workflows/ci.yml` | Every pull request, or by hand from the Actions tab | Installs dependencies, typechecks, builds the site under the GitHub Pages base path, and runs the Playwright smoke tests on desktop and mobile. A failed run uploads the test report. |
+| `.github/workflows/deploy.yml` | Every push to `main`, or by hand | Runs the CI workflow first, then deploys the exact build that passed to GitHub Pages. If CI fails, nothing is deployed. |
+| `.github/dependabot.yml` | Weekly | Opens pull requests for npm and GitHub Actions updates. CI checks each one. |
+
+The smoke tests (`tests/smoke.spec.ts`) check that the page loads without errors, all sections are present, every project card links to an `https` URL, the portrait loads under the deploy base path, and the page has no horizontal scroll.
+
+One-time setup in the repository settings:
+
+- **Pages** > **Build and deployment** > **Source**: set to **GitHub Actions**.
+- Recommended: **Rules** > **Rulesets** (or **Branches** > **Branch protection**) for `main`, requiring the **Typecheck, build and smoke test** check to pass before merging.
+
+The site is served at `https://adityaxsahni.github.io/my-portfolio/`.
 
 ## Project Structure
 
@@ -68,6 +94,12 @@ src/
   reference-overrides.css  Reference-inspired visual overrides
 public/
   profile.png              Profile portrait
+tests/
+  smoke.spec.ts            Playwright smoke tests run in CI
+.github/
+  workflows/ci.yml         CI: typecheck, build, smoke test
+  workflows/deploy.yml     CD: CI, then deploy to GitHub Pages
+  dependabot.yml           Weekly dependency update PRs
 ```
 
 ## Repository
