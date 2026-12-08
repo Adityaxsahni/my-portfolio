@@ -31,3 +31,4 @@
 .work-more{display:flex;justify-content:center;margin-top:48px}
 .project-card:nth-child(4){transition-delay:0s}.project-card:nth-child(5){transition-delay:.08s}.project-card:nth-child(6){transition-delay:.16s}
 .project-card h3{overflow-wrap:anywhere}
+.project-card:nth-child(7){transition-delay:0s}.project-card:nth-child(8){transition-delay:.08s}.project-card:nth-child(9){transition-delay:.16s}
