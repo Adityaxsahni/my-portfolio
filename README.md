@@ -73,3 +73,21 @@ public/
 ## Repository
 
 [github.com/Adityaxsahni/my-portfolio](https://github.com/Adityaxsahni/my-portfolio)
+
+## CI/CD
+
+Every push and pull request to `main` runs the [CI/CD workflow](.github/workflows/ci-cd.yml):
+
+1. **Type check & build**: `npm run typecheck` and `npm run build`.
+2. **Smoke tests**: Playwright opens the built site on desktop and mobile and checks that every section renders without console errors, the six project cards link to GitHub, and the portrait and contact links load.
+3. **Deploy**: only on `main`, and only if both jobs above pass, the build is published to GitHub Pages.
+
+Pull requests run steps 1 and 2 but never deploy. Dependabot opens weekly update PRs for npm packages and monthly ones for GitHub Actions.
+
+Run the tests locally:
+
+```bash
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
