@@ -4,33 +4,33 @@ import { Game } from './Game'
 
 const experience = [
   {
-    period: '2024 — PRESENT', company: 'Freelance / Independent', role: 'Software Engineer',
-    location: 'India · Remote',
-    body: 'Designing and shipping focused digital products for people who care about speed, clarity, and craft.',
-    impact: ['Built full-stack applications from brief to production', 'Created reusable UI systems with attention to performance'],
-    stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
+    period: '2023 — 2027', company: 'Government Engineering College, Gopalganj', role: 'B.Tech, CSE (Artificial Intelligence)',
+    location: 'Gopalganj, Bihar · 4th year',
+    body: 'Studying computer science with a focus on AI, building a strong base in data structures, algorithms, and how real systems work.',
+    impact: ['Coursework in AI/ML, neural networks, DBMS and computer networks', 'Regular DSA practice in C++ (LeetCode)'],
+    stack: ['C/C++', 'DSA', 'AI/ML', 'DBMS', 'Computer Networks'],
   },
   {
-    period: '2022 — 2024', company: 'Product Engineering', role: 'Full-Stack Developer',
-    location: 'Bengaluru, India',
-    body: 'Worked across product, platform, and data layers to turn ambiguous problems into dependable software.',
-    impact: ['Improved core workflows through thoughtful frontend architecture', 'Designed APIs and data models for evolving products'],
-    stack: ['JavaScript', 'Python', 'REST APIs', 'AWS'],
+    period: '2026 — PRESENT', company: 'AI & Computer Vision Projects', role: 'AI Developer',
+    location: 'Patna, Bihar · Independent',
+    body: 'Building AI systems for problems around me: city traffic, road damage, and crop disease.',
+    impact: ['ITMS Gopalganj: AI traffic management prototype tested on three real road videos', 'CivicPulse: YOLO-based pothole detection with deduplication and priority scoring', 'CropCare: offline leaf-disease model; real-world accuracy raised from 31.5% to 57.3%'],
+    stack: ['Python', 'YOLO', 'TensorFlow', 'FastAPI', 'Computer Vision'],
   },
   {
-    period: '2021 — 2022', company: 'Early Career', role: 'Engineer & Builder',
-    location: 'India',
-    body: 'Built a strong foundation in computer science, systems thinking, and the habit of learning in public.',
-    impact: ['Shipped experiments across web, automation, and developer tooling', 'Translated ideas into useful, testable prototypes'],
-    stack: ['Python', 'C++', 'Git', 'SQL'],
+    period: '2026 — PRESENT', company: 'Full-Stack & Real-Time Projects', role: 'Full-Stack Developer',
+    location: 'Patna, Bihar · Independent',
+    body: 'Designing and shipping full-stack products, from database and APIs to the interface, deployment and load testing.',
+    impact: ['NoteMind: RAG study assistant with cited answers, load-tested at 10,000 concurrent users', 'FamilyLive Connect: system design and NestJS backend for real-time location sharing', 'Bharat Open World: a 3D open-world browser game built with three.js and Blender'],
+    stack: ['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Redis', 'three.js'],
   },
 ]
 
 const skillGroups = [
-  { label: 'LANGUAGES', items: ['TypeScript', 'JavaScript', 'Python', 'C++', 'SQL'] },
-  { label: 'WEB & FRAMEWORKS', items: ['React', 'Next.js', 'Node.js', 'Express', 'Tailwind CSS'] },
-  { label: 'DATA & CLOUD', items: ['PostgreSQL', 'MongoDB', 'AWS', 'Docker', 'Redis'] },
-  { label: 'PRACTICE', items: ['System design', 'API design', 'Testing', 'CI/CD', 'Observability'] },
+  { label: 'LANGUAGES', items: ['C', 'C++', 'Python', 'JavaScript', 'TypeScript', 'SQL'] },
+  { label: 'WEB & BACKEND', items: ['React', 'Next.js', 'Node.js', 'Express', 'MongoDB', 'NestJS', 'FastAPI', 'Prisma'] },
+  { label: 'AI / ML', items: ['Machine Learning', 'Neural Networks (ANNs)', 'Computer Vision', 'YOLO', 'TensorFlow', 'RAG / LLMs'] },
+  { label: 'DATA, TOOLS & CS', items: ['PostgreSQL', 'pgvector', 'Redis', 'Docker', 'Git', 'DSA', 'DBMS', 'Computer Networks'] },
 ]
 
 const gh = (repo: string) => `https://github.com/Adityaxsahni/${repo}`
@@ -76,7 +76,7 @@ export function App() {
     <nav className={`nav ${menuOpen ? 'menu-open' : ''}`} aria-label="Primary navigation">
       <a className="brand" href="https://aditya.is.dev/" onClick={closeMenu}><span>AK</span><i>ADITYA KUMAR</i></a>
       <div className="nav-links">
-        {[{ label: 'play', href: '#play' }, { label: 'work', href: '#work' }, { label: 'about', href: '#about' }, { label: 'skills', href: '#skills' }, { label: 'blog', href: '#experience' }, { label: 'contact', href: '#contact' }].map((item) => <a key={item.label} className={activeSection === item.href.slice(1) ? 'active' : ''} href={item.href} onClick={closeMenu}>{item.label}</a>)}
+        {[{ label: 'play', href: '#play' }, { label: 'work', href: '#work' }, { label: 'about', href: '#about' }, { label: 'skills', href: '#skills' }, { label: 'experience', href: '#experience' }, { label: 'contact', href: '#contact' }].map((item) => <a key={item.label} className={activeSection === item.href.slice(1) ? 'active' : ''} href={item.href} onClick={closeMenu}>{item.label}</a>)}
       </div>
       <a className="nav-status" href="mailto:hello@adityakumar.dev"><span className="status-dot" /> QUICK CONNECT</a>
       <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
@@ -101,10 +101,10 @@ export function App() {
 
       <section id="about" className="section-pad about-section"><SectionHeading eyebrow="01 / THE NARRATIVE" title="A builder's mindset." copy="The best software is felt before it is noticed: clear in its purpose, calm under pressure, and designed to make the difficult feel natural." />
         <div className="about-grid reveal"><div className="about-quote">“Good engineering is a practice of making things <span>understandable.</span>”</div><div className="about-text"><p>I enjoy the space between an idea and the thing that actually works. My work moves across interfaces, APIs, and the decisions that connect them.</p><p>I care about simple systems, useful abstractions, and leaving codebases better than I found them. Lately, I’m exploring resilient product architecture and the details that make software feel human.</p><a className="text-link" href="mailto:hello@adityakumar.dev">Say hello <ArrowUpRight size={16} /></a></div></div>
-        <div className="stats reveal"><div><strong>05+</strong><span>YEARS LEARNING<br />& BUILDING</span></div><div><strong>20+</strong><span>PROJECTS<br />SHIPPED</span></div><div><strong>∞</strong><span>QUESTIONS<br />STILL OPEN</span></div></div>
+        <div className="stats reveal"><div><strong>4th</strong><span>YEAR CSE (AI)<br />UNDERGRAD</span></div><div><strong>06</strong><span>PROJECTS<br />SHIPPED</span></div><div><strong>∞</strong><span>QUESTIONS<br />STILL OPEN</span></div></div>
       </section>
 
-      <section id="experience" className="section-pad experience-section"><SectionHeading eyebrow="02 / PROFESSIONAL TENURE" title="Where the work happened." copy="A selection of roles and seasons that shaped how I think, collaborate, and ship." />
+      <section id="experience" className="section-pad experience-section"><SectionHeading eyebrow="02 / EDUCATION & BUILDING" title="Where the work happens." copy="My degree, and the AI and full-stack projects I build alongside it." />
         <div className="experience-list">{experience.map((item, index) => <article className="experience-item reveal" key={item.company}><div className="experience-index">0{index + 1}</div><div className="experience-main"><div className="experience-top"><div><p className="company">{item.company}</p><h3>{item.role}</h3></div><span className="period">{item.period}</span></div><p className="location">{item.location}</p><p className="experience-body">{item.body}</p><ul>{item.impact.map((point) => <li key={point}>{point}</li>)}</ul><div className="tags">{item.stack.map((tag) => <span key={tag}>{tag}</span>)}</div></div></article>)}</div>
       </section>
 
